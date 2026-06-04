@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реши задачу | Цена · Количество · Стоимость</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #dcd7c9;
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .task-card {
+            max-width: 1100px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid #e2dccd;
+        }
+
+        .book-header {
+            background: #f3efdf;
+            padding: 20px 30px;
+            border-bottom: 2px solid #dad1b9;
+        }
+        .book-header h1 {
+            font-size: 1.9rem;
+            font-weight: normal;
+            color: #3a2c1f;
+            letter-spacing: -0.3px;
+        }
+        .book-header p {
+            color: #6b5a42;
+            margin-top: 8px;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .task-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 30px 30px 20px 30px;
+            border-bottom: 1px dashed #e2d5bc;
+        }
+
+        .task-text-block {
+            flex: 2;
+            min-width: 220px;
+        }
+        .problem-statement {
+            background: #faf9f2;
+            padding: 20px 25px;
+            border-radius: 20px;
+            border-left: 8px solid #bc9a6c;
+            font-size: 1.2rem;
+            line-height: 1.55;
+            color: #2c2a24;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .problem-statement p {
+            margin-bottom: 12px;
+        }
+        .problem-statement strong {
+            color: #8b5a2b;
+            font-weight: 700;
+        }
+
+        .image-assoc {
+            flex: 1;
+            min-width: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            padding: 0;
+            border: none;
+        }
+        .image-assoc img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .forms-container {
+            padding: 10px 30px 30px 30px;
+        }
+
+        .card {
+            background: #fefcf5;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            border: 1px solid #ece2d0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #4e3a27;
+            border-bottom: 2px dotted #dccfae;
+            display: inline-block;
+            padding-right: 20px;
+            margin-bottom: 18px;
+            font-family: 'Georgia', serif;
+        }
+
+        .short-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .short-table th {
+            background: #ede5d4;
+            color: #3a2a1b;
+            font-weight: 600;
+            padding: 14px 8px;
+            font-size: 1rem;
+            border: 1px solid #ddd0b6;
+        }
+        .short-table td {
+            border: 1px solid #e2d5be;
+            padding: 12px 8px;
+            text-align: center;
+            background: #fffdf9;
+        }
+        .short-table input {
+            width: 110px;
+            padding: 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            border: 1px solid #cfc3a8;
+            border-radius: 16px;
+            background: #fffcf0;
+            transition: 0.1s;
+        }
+        .short-table input:focus {
+            border-color: #a57c52;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(165,124,82,0.2);
+            background: #ffffff;
+        }
+
+        .solution-line {
+            font-size: 1.2rem;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 24px;
+            line-height: 2.2;
+            margin-top: 10px;
+        }
+        .solution-line .equation {
+            background: #faf6e9;
+            padding: 15px 18px;
+            border-radius: 28px;
+            display: inline-block;
+            width: 100%;
+        }
+        .answer-line {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-family: monospace;
+            background: #f8f3e5;
+            padding: 10px 18px;
+            border-radius: 40px;
+        }
+        .btn-check {
+            background: #846c47;
+            border: none;
+            color: white;
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 14px 24px;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.1s;
+            letter-spacing: 1px;
+            margin: 8px 0 10px;
+            box-shadow: 0 3px 0 #5a432b;
+        }
+        .btn-check:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #5a432b;
+        }
+        .feedback {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 28px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            background: #f2ede2;
+            transition: 0.2s;
+        }
+        .feedback.correct {
+            background: #e0e7cf;
+            color: #2f5d3a;
+            border-left: 8px solid #6b8c42;
+        }
+        .feedback.wrong {
+            background: #f5e2df;
+            color: #aa5c4a;
+            border-left: 8px solid #bc6f5c;
+        }
+        .reset-btn {
+            background: none;
+            border: none;
+            color: #8f795b;
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: block;
+            text-align: right;
+        }
+        @media (max-width: 750px) {
+            .task-row { flex-direction: column; }
+            .short-table input { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+<div class="task-card">
+    <div class="book-header">
+        <h1>Реши задачу</h1>
+        <p>Заполни краткую запись и решение</p>
+    </div>
+
+    <div class="task-row">
+        <div class="task-text-block">
+            <div class="problem-statement">
+                <p><strong>Задача.</strong> В магазине «Корзина» <strong>1 кг яблок</strong> стоит <strong>95 рублей</strong>. Мама купила <strong>4 кг яблок</strong>.</p>
+                <p>Сколько рублей мама заплатила за всю покупку?</p>
+                <p style="font-size:0.9rem; margin-top: 10px; color:#7b684c;">✎ Реши задачу, заполнив краткую запись и решение.</p>
+            </div>
+        </div>
+
+        <div class="image-assoc">
+            <img src="https://i.pinimg.com/736x/4f/64/9c/4f649ce5a852d43f55aa3762459d30a4.jpg" 
+                 alt="Ассоциативная картинка к задаче">
+        </div>
+    </div>
+
+    <div class="forms-container">
+        <div class="card">
+            <div class="card-title">📋 Краткая запись</div>
+            <table class="short-table">
+                <thead>
+                    <tr><th>Цена (руб. за 1 кг)</th><th>Количество (кг)</th><th>Стоимость (руб.)</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="number" id="priceTab" placeholder="___"></td>
+                        <td><input type="number" id="quantityTab" placeholder="___"></td>
+                        <td><input type="number" id="costTab" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="card-title">✏️ Решение</div>
+            <div class="solution-line">
+                <div class="equation">
+                    <span>1) &nbsp; <input type="number" id="solPrice" placeholder="число" style="width:80px;">  ×  <input type="number" id="solQty" placeholder="число" style="width:80px;">  =  <input type="number" id="solMult" placeholder="результат" style="width:100px;"> (руб.)</span>
+                </div>
+                <div class="answer-line">
+                    <strong>Ответ:</strong> мама заплатила <input type="number" id="answerFinal" placeholder="______"> рублей.
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-check" id="checkBtn">🔍 Проверить</button>
+        <button class="reset-btn" id="resetBtn">⟳ Очистить поля</button>
+        <div id="feedbackDiv" class="feedback"></div>
+    </div>
+</div>
+
+<script>
+    const REF = { price: 95, quantity: 4, cost: 380 };
+
+    const priceTab = document.getElementById('priceTab');
+    const quantityTab = document.getElementById('quantityTab');
+    const costTab = document.getElementById('costTab');
+    const solPrice = document.getElementById('solPrice');
+    const solQty = document.getElementById('solQty');
+    const solMult = document.getElementById('solMult');
+    const answerFinal = document.getElementById('answerFinal');
+    const feedbackDiv = document.getElementById('feedbackDiv');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function checkAll() {
+        const pTab = parseFloat(priceTab.value);
+        const qTab = parseFloat(quantityTab.value);
+        const cTab = parseFloat(costTab.value);
+        const sp = parseFloat(solPrice.value);
+        const sq = parseFloat(solQty.value);
+        const sm = parseFloat(solMult.value);
+        const ans = parseFloat(answerFinal.value);
+
+        const priceOk = !isNaN(pTab) && pTab === REF.price;
+        const qtyOk = !isNaN(qTab) && qTab === REF.quantity;
+        const costOk = !isNaN(cTab) && cTab === REF.cost;
+        const solPriceOk = !isNaN(sp) && sp === REF.price;
+        const solQtyOk = !isNaN(sq) && sq === REF.quantity;
+        const solMultOk = !isNaN(sm) && sm === REF.cost;
+        const answerOk = !isNaN(ans) && ans === REF.cost;
+
+        const allCorrect = priceOk && qtyOk && costOk && solPriceOk && solQtyOk && solMultOk && answerOk;
+
+        if (allCorrect) {
+            feedbackDiv.innerHTML = '✓ Всё верно! ✓';
+            feedbackDiv.className = 'feedback correct';
+        } else {
+            let errorList = [];
+            if (!priceOk) errorList.push('цену');
+            if (!qtyOk) errorList.push('количество');
+            if (!costOk) errorList.push('стоимость');
+            if (!solPriceOk) errorList.push('первый множитель');
+            if (!solQtyOk) errorList.push('второй множитель');
+            if (!solMultOk) errorList.push('результат умножения');
+            if (!answerOk) errorList.push('ответ');
+            let msg = '⚠️ Проверьте поля: ' + errorList.join(', ') + ' ⚠️';
+            if (errorList.length === 0) msg = '⚠️ Заполните все поля.';
+            feedbackDiv.innerHTML = msg;
+            feedbackDiv.className = 'feedback wrong';
+        }
+    }
+
+    function resetFields() {
+        [priceTab, quantityTab, costTab, solPrice, solQty, solMult, answerFinal].forEach(inp => inp.value = '');
+        feedbackDiv.innerHTML = '';
+        feedbackDiv.className = 'feedback';
+    }
+
+    checkBtn.addEventListener('click', checkAll);
+    resetBtn.addEventListener('click', resetFields);
+</script>
+</body>
+</html>
